@@ -1,0 +1,351 @@
+{
+  "workflow_name": "SBLLAP - Loan Against Property (LAP) Workflow",
+  "description": "End-to-end stage-wise workflow for LAP loan processing at InCred Financial Services. Each stage defines the role responsible, possible forward actions, and rollback/rejection options.",
+  "schema": {
+    "stage_code": "Unique identifier for the stage",
+    "stage_name": "Human-readable name of the stage",
+    "role_name": "RBAC role responsible for acting on this stage",
+    "possible_actions": "List of forward actions the role can take",
+    "rejection_actions": "List of fallback actions (Reject, Re-assign, Send back)",
+    "send_back_to_stage": "Stage code(s) this stage can send back to (null if not applicable)"
+  },
+  "stages": [
+    {
+      "stage_code": "Stage 0",
+      "stage_name": "Sales Login Maker",
+      "role_name": "SBLLAP - Sales Manager",
+      "possible_actions": ["Send for Approval"],
+      "rejection_actions": ["Reject", "Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage 1",
+      "stage_name": "Login Acceptance",
+      "role_name": "SBLLAP - Credit Officer",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Reject", "Re-assign", "Send back"],
+      "send_back_to_stage": "0"
+    },
+    {
+      "stage_code": "Stage 2A",
+      "stage_name": "Credit Maker",
+      "role_name": "SBLLAP - Credit Manager",
+      "possible_actions": ["Send for Approval"],
+      "rejection_actions": ["Reject", "Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage 2B",
+      "stage_name": "Ops IPF Checker",
+      "role_name": "SBLLAP - Daily Receipts",
+      "possible_actions": ["Complete Stage"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage 3A",
+      "stage_name": "Pre-RCU",
+      "role_name": "SBLLAP - RCU Manager",
+      "possible_actions": ["Complete Stage"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage 3B",
+      "stage_name": "Legal Report Upload",
+      "role_name": "SBLLAP - Legal Vendor",
+      "possible_actions": ["Complete Stage"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage 3C",
+      "stage_name": "Technical Report Upload",
+      "role_name": "SBLLAP - Technical Vendor",
+      "possible_actions": ["Complete Stage"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage 4",
+      "stage_name": "Credit Checker",
+      "role_name": "SBLLAP - Senior Credit Manager",
+      "possible_actions": ["Financial Sanction", "Final Sanction"],
+      "rejection_actions": ["Reject", "Re-assign", "Send back"],
+      "send_back_to_stage": "2A"
+    },
+    {
+      "stage_code": "Stage 5",
+      "stage_name": "Sales Rate & Insurance Maker",
+      "role_name": "SBLLAP - Sales Manager",
+      "possible_actions": ["Send for Approval"],
+      "rejection_actions": ["Reject", "Re-assign", "Send back"],
+      "send_back_to_stage": "2A"
+    },
+    {
+      "stage_code": "Stage 6A1",
+      "stage_name": "Sales Rate & Insurance Checker - SH",
+      "role_name": "SBLLAP - Senior Sales Manager-SH",
+      "possible_actions": ["Approve", "Send to ZSM", "Send to BH"],
+      "rejection_actions": ["Reject", "Re-assign", "Send back"],
+      "send_back_to_stage": "5"
+    },
+    {
+      "stage_code": "Stage 6A2",
+      "stage_name": "Sales Rate & Insurance Checker - ZSM",
+      "role_name": "SBLLAP - Senior Sales Manager-ZSM",
+      "possible_actions": ["Approve", "Send to BH"],
+      "rejection_actions": ["Reject", "Re-assign", "Send back"],
+      "send_back_to_stage": "5"
+    },
+    {
+      "stage_code": "Stage 6A3",
+      "stage_name": "Sales Rate & Insurance Checker - BH",
+      "role_name": "SBLLAP - Senior Sales Manager-BH",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Reject", "Re-assign", "Send back"],
+      "send_back_to_stage": "5"
+    },
+    {
+      "stage_code": "Stage 6B",
+      "stage_name": "Credit Reconsideration Maker",
+      "role_name": "SBLLAP - Credit Manager",
+      "possible_actions": ["Send for Approval"],
+      "rejection_actions": ["Reject", "Re-assign", "Send back"],
+      "send_back_to_stage": ["2A", "5"]
+    },
+    {
+      "stage_code": "Stage 6C",
+      "stage_name": "Credit Reconsideration Checker",
+      "role_name": "SBLLAP - Senior Credit Manager",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Reject", "Re-assign", "Send back"],
+      "send_back_to_stage": "6A"
+    },
+    {
+      "stage_code": "Stage 7",
+      "stage_name": "First Tranche Details Addition",
+      "role_name": "SBLLAP - Credit Manager",
+      "possible_actions": ["Complete Stage"],
+      "rejection_actions": ["Reject", "Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage 8A",
+      "stage_name": "Sales Documents Upload",
+      "role_name": "SBLLAP - Sales Manager",
+      "possible_actions": ["Send for Approval"],
+      "rejection_actions": ["Reject", "Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage 8B",
+      "stage_name": "Credit Documents Upload",
+      "role_name": "SBLLAP - Credit Manager",
+      "possible_actions": ["Send for Approval"],
+      "rejection_actions": ["Reject", "Re-assign", "Send back"],
+      "send_back_to_stage": "2A"
+    },
+    {
+      "stage_code": "Stage 9A",
+      "stage_name": "Credit Documents Checker",
+      "role_name": "SBLLAP - Senior Credit Manager",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Reject", "Re-assign", "Send back"],
+      "send_back_to_stage": "8B"
+    },
+    {
+      "stage_code": "Stage 9B",
+      "stage_name": "Post-RCU",
+      "role_name": "SBLLAP - RCU Manager",
+      "possible_actions": ["Complete Stage"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage 10",
+      "stage_name": "Branch Ops Checker",
+      "role_name": "SBLLAP - Branch Ops Manager",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Re-assign", "Send back"],
+      "send_back_to_stage": "Multiple"
+    },
+    {
+      "stage_code": "Stage 11",
+      "stage_name": "Hub Ops Checker",
+      "role_name": "SBLLAP - Hub Ops Manager",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Re-assign", "Send back"],
+      "send_back_to_stage": "10"
+    },
+    {
+      "stage_code": "Stage OTC 1A",
+      "stage_name": "Sales OTC Documents Upload",
+      "role_name": "SBLLAP - Sales Manager",
+      "possible_actions": ["Send for Approval"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage OTC 1B",
+      "stage_name": "Credit OTC Documents Upload",
+      "role_name": "SBLLAP - Credit Manager",
+      "possible_actions": ["Send for Approval"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage OTC 1C",
+      "stage_name": "OTC Documents Credit Check",
+      "role_name": "SBLLAP - Senior Credit Manager",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Re-assign", "Send back"],
+      "send_back_to_stage": "OTC 1B"
+    },
+    {
+      "stage_code": "Stage OTC 1D",
+      "stage_name": "OTC Documents RCU Check",
+      "role_name": "SBLLAP - RCU Manager",
+      "possible_actions": ["Complete Stage"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage OTC 2",
+      "stage_name": "OTC Documents Branch Ops Check",
+      "role_name": "SBLLAP - Branch Ops Manager",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Re-assign", "Send back"],
+      "send_back_to_stage": ["OTC 1A", "OTC 1B"]
+    },
+    {
+      "stage_code": "Stage OTC 3",
+      "stage_name": "OTC Documents Central Ops Check",
+      "role_name": "SBLLAP - Central Ops Manager",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Re-assign", "Send back"],
+      "send_back_to_stage": "OTC 2"
+    },
+    {
+      "stage_code": "Stage PDD 1A",
+      "stage_name": "Sales PDD Documents Upload",
+      "role_name": "SBLLAP - Sales Manager",
+      "possible_actions": ["Send for Approval"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage PDD 1B",
+      "stage_name": "Credit PDD Documents Upload",
+      "role_name": "SBLLAP - Credit Manager",
+      "possible_actions": ["Send for Approval in Parallel", "Complete Stage"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage PDD 1C",
+      "stage_name": "PDD Documents Credit Check",
+      "role_name": "SBLLAP - Senior Credit Manager",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Re-assign", "Send back"],
+      "send_back_to_stage": "PDD 1B"
+    },
+    {
+      "stage_code": "Stage PDD 1D",
+      "stage_name": "PDD Documents RCU Check",
+      "role_name": "SBLLAP - RCU Manager",
+      "possible_actions": ["Complete Stage"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage PDD 2",
+      "stage_name": "PDD Documents Branch Ops Check",
+      "role_name": "SBLLAP - Branch Ops Manager",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Re-assign", "Send back"],
+      "send_back_to_stage": ["PDD 1A", "PDD 1B"]
+    },
+    {
+      "stage_code": "Stage PDD 3",
+      "stage_name": "PDD Documents Central Ops Check",
+      "role_name": "SBLLAP - Central Ops Manager",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Re-assign", "Send back"],
+      "send_back_to_stage": "PDD 2"
+    },
+    {
+      "stage_code": "Stage T1",
+      "stage_name": "Subsequent Tranche Addition",
+      "role_name": "SBLLAP - Credit Manager",
+      "possible_actions": ["Send for Approval"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage T2",
+      "stage_name": "Subsequent Tranche Check",
+      "role_name": "SBLLAP - Branch Ops Manager",
+      "possible_actions": ["Approve"],
+      "rejection_actions": ["Re-assign", "Send back"],
+      "send_back_to_stage": "T1"
+    },
+    {
+      "stage_code": "Stage C",
+      "stage_name": "CERSAI Creation",
+      "role_name": "SBLLAP - CERSAI Manager",
+      "possible_actions": ["Complete Stage"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage P1",
+      "stage_name": "Physical File - Credit",
+      "role_name": "SBLLAP - Credit Manager",
+      "possible_actions": ["Send to Branch Ops"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage P2",
+      "stage_name": "Physical File - Branch Ops",
+      "role_name": "SBLLAP - Branch Ops Manager",
+      "possible_actions": ["Send to Central Ops"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    },
+    {
+      "stage_code": "Stage P3",
+      "stage_name": "Physical File - Central Ops",
+      "role_name": "SBLLAP - Central Ops Manager",
+      "possible_actions": ["Save", "Save & Complete"],
+      "rejection_actions": ["Re-assign"],
+      "send_back_to_stage": null
+    }
+  ],
+  "role_summary": {
+    "SBLLAP - Sales Manager": "Handles loan initiation, document uploads, and rate/insurance submissions",
+    "SBLLAP - Credit Officer": "Accepts login applications",
+    "SBLLAP - Credit Manager": "Core credit processing, document uploads, tranche management",
+    "SBLLAP - Senior Credit Manager": "Credit approval, sanctions, and document verification",
+    "SBLLAP - Daily Receipts": "Ops IPF checking",
+    "SBLLAP - RCU Manager": "Risk containment unit checks (Pre and Post)",
+    "SBLLAP - Legal Vendor": "Legal report uploads",
+    "SBLLAP - Technical Vendor": "Technical report uploads",
+    "SBLLAP - Senior Sales Manager-SH": "Sales rate and insurance approvals at SH level",
+    "SBLLAP - Senior Sales Manager-ZSM": "Sales rate and insurance approvals at ZSM level",
+    "SBLLAP - Senior Sales Manager-BH": "Sales rate and insurance approvals at BH level",
+    "SBLLAP - Branch Ops Manager": "Branch-level operations checks",
+    "SBLLAP - Hub Ops Manager": "Hub-level operations checks",
+    "SBLLAP - Central Ops Manager": "Central operations final checks",
+    "SBLLAP - CERSAI Manager": "CERSAI registration management"
+  },
+  "track_summary": {
+    "main_track": ["Stage 0", "Stage 1", "Stage 2A", "Stage 2B", "Stage 3A", "Stage 3B", "Stage 3C", "Stage 4", "Stage 5", "Stage 6A1/6A2/6A3", "Stage 7", "Stage 8A", "Stage 8B", "Stage 9A", "Stage 9B", "Stage 10", "Stage 11"],
+    "reconsideration_track": ["Stage 6B", "Stage 6C"],
+    "otc_track": ["Stage OTC 1A", "Stage OTC 1B", "Stage OTC 1C", "Stage OTC 1D", "Stage OTC 2", "Stage OTC 3"],
+    "pdd_track": ["Stage PDD 1A", "Stage PDD 1B", "Stage PDD 1C", "Stage PDD 1D", "Stage PDD 2", "Stage PDD 3"],
+    "tranche_track": ["Stage T1", "Stage T2"],
+    "closure_track": ["Stage C", "Stage P1", "Stage P2", "Stage P3"]
+  }
+}
